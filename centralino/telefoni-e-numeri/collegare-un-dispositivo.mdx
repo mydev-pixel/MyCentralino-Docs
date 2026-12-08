@@ -1,7 +1,7 @@
 ---
 title: "Collegare un dispositivo"
 sidebarTitle: "Collegare un dispositivo"
-description: "La procedura guidata «Associa dispositivo VoIP», passo per passo: app sul cellulare con il QR, MicroSIP su Windows, ZoiPer su Mac, telefono da scrivania o cordless, telefono nel browser, e i parametri per configurare a mano."
+description: "La procedura guidata «Associa dispositivo VoIP», passo per passo: app sul cellulare con il QR, MicroSIP su Windows, l'app MyPhone su Mac, telefono da scrivania o cordless, telefono nel browser, e i parametri per configurare a mano."
 keywords:
   - "associa dispositivo VoIP"
   - "collegare telefono"
@@ -11,7 +11,8 @@ keywords:
   - "QR"
   - "softphone"
   - "MicroSIP"
-  - "ZoiPer"
+  - "MyPhone"
+  - "app per Mac"
   - "telefono VoIP"
   - "cordless"
   - "Gigaset"
@@ -76,7 +77,7 @@ In basso: **Indietro**, **Chiudi** e **Avanti**. **Avanti** si attiva solo dopo 
 | Tessera | Sottotitolo | Cosa configuri |
 | --- | --- | --- |
 | **Cellulare** | Android / iPhone | L'app **Cloud Softphone**. |
-| **Computer** | Windows / Mac | **MicroSIP** su Windows, **ZoiPer** su Mac. |
+| **Computer** | Windows / Mac | **MicroSIP** su Windows, l'app **MyPhone** su Mac. |
 | **VoIP** | Cordless / scrivania | Un telefono VoIP, per esempio Gigaset, Yealink, Fanvil. |
 | **WebRTC** | Browser | Il telefono nel browser. |
 
@@ -139,22 +140,29 @@ Le tessere attive dipendono dall'interno:
     </Warning>
   </Tab>
   <Tab title="Computer Mac">
-    Si usa il programma **ZoiPer**.
+    Si usa **MyPhone**, l'app di MyCentralino per Mac, inclusa gratuitamente in tutti gli abbonamenti. Funziona sui Mac con chip Apple (M1 e successivi) con macOS 13 o più recente.
 
     <Steps>
       <Step title="Scegli Computer">
         Al passo 1 scegli **Computer**, poi **Avanti**.
       </Step>
       <Step title="Scegli Mac">
-        Alla domanda «Quale sistema?» scegli **Mac** (ZoiPer), poi **Avanti**.
+        Alla domanda «Quale sistema?» scegli **Mac** (App MyPhone), poi **Avanti**.
       </Step>
-      <Step title="Installa ZoiPer">
-        Al passo «Configurazione per Mac» premi **Scarica ZoiPer** e installa il programma.
+      <Step title="Scarica MyPhone">
+        Al passo «MyPhone per Mac» premi **Scarica MyPhone per Mac**. Apri il file scaricato e trascina MyPhone nella cartella **Applicazioni**.
       </Step>
-      <Step title="Inserisci i parametri">
-        Inserisci in ZoiPer i parametri mostrati nel riquadro (**Server SIP**, **Porta**, **Username**, **Password**, **Trasporto**), seguendo il video accanto.
+      <Step title="Accedi">
+        Apri MyPhone e accedi con l'**Utente** e la **Password** mostrati nella procedura, ognuno con il tasto per copiarlo. Nome e numero breve dell'interno l'app li prende da sola.
+      </Step>
+      <Step title="Consenti il microfono">
+        Quando il Mac lo chiede, consenti a MyPhone l'uso del microfono.
       </Step>
     </Steps>
+
+    Cosa vede ogni collega nell'app (colleghi, stato, rubrica, interruttori, **Da richiamare**) lo scegli tu, interno per interno. Vedi [App MyPhone](/centralino/telefoni-e-numeri/app-myphone).
+
+    Sui Mac con processore Intel MyPhone non si avvia: su quei computer usa i dati della scheda **Impostazioni SIP interno** con un altro programma, oppure collega l'interno al cellulare o a un telefono da scrivania.
   </Tab>
   <Tab title="Telefono da scrivania o cordless">
     Per un telefono VoIP da scrivania o un cordless VoIP.
@@ -194,7 +202,7 @@ Le tessere attive dipendono dall'interno:
 
 ### Nella procedura guidata
 
-Nei passi **Computer** e **VoIP** il riquadro dei parametri mostra:
+Nei passi **Computer Windows** e **VoIP** il riquadro dei parametri mostra quanto segue. Sul Mac la procedura mostra solo **Utente** e **Password**: il resto l'app MyPhone lo sa già.
 
 | Parametro | Valore | Note |
 | --- | --- | --- |
@@ -249,6 +257,10 @@ Ogni icona di copia diventa per un attimo una spunta: il valore è negli appunti
     **Cloud Softphone**, per Android e iPhone. La procedura ti porta allo store e poi la configura con il QR.
   </Accordion>
 
+  <Accordion title="Che app uso sul Mac?">
+    **MyPhone**, l'app di MyCentralino, inclusa gratuitamente in tutti gli abbonamenti. Funziona sui Mac con chip Apple (M1 e successivi). Vedi [App MyPhone](/centralino/telefoni-e-numeri/app-myphone).
+  </Accordion>
+
   <Accordion title="Ho cambiato cellulare: come configuro di nuovo l'app?">
     Installa Cloud Softphone sul cellulare nuovo e ripeti la procedura (**Cellulare** → sistema → **Ho scaricato l'app** → QR). Se il vecchio cellulare non è più tuo, cambia anche la password con **Rigenera** (in **Interni** → **Modifica**) e riconfigura con la password nuova ogni dispositivo dell'interno.
   </Accordion>
@@ -275,6 +287,10 @@ Ogni icona di copia diventa per un attimo una spunta: il valore è negli appunti
 
   <Card title="Interni" icon="phone" href="/centralino/telefoni-e-numeri/interni">
     Schede, stati, modifica e password di un interno.
+  </Card>
+
+  <Card title="App MyPhone" icon="headset" href="/centralino/telefoni-e-numeri/app-myphone">
+    L'app per Mac e cosa vede ogni interno.
   </Card>
 
   <Card title="Stato interni" icon="chart-line" href="/centralino/telefoni-e-numeri/stato-interni">

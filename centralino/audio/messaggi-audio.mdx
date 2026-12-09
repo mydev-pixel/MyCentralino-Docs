@@ -50,7 +50,7 @@ La tabella ha una riga per messaggio:
 | --- | --- |
 | (bottone tondo) | **Play / pausa**: ascolti il messaggio nel browser. Se avvii un altro messaggio, quello che stava suonando si ferma. |
 | **Messaggio** | Il nome, cliccabile: apre la pagina del messaggio. Sotto, la descrizione o il testo letto dalla voce, se è diverso dal nome. |
-| **Voce** | «Voce sintetica · » seguito dalla voce scelta, se il messaggio è stato creato con la sintesi vocale (per le voci naturali compare il nome con un suffisso, per esempio «Voce sintetica · Ginevra_11»); «Registrazione caricata» se è un file caricato. |
+| **Voce** | Il volto della voce (o la sua iniziale) e il nome, se il messaggio è stato creato con la sintesi vocale; «Registrazione caricata», con l'icona del caricamento, se è un file caricato. |
 | **Usato in** | Il primo punto in cui il messaggio si sente, più «e altri N» se sono di più (passa il mouse sopra per l'elenco completo). Se non lo usa niente: «Non usato». |
 | (azioni) | **Modifica** e il menu **⋯** con **Scarica il file** ed **Elimina**. |
 
@@ -89,17 +89,20 @@ Appena cambi qualcosa compare in basso la barra **Modifiche non salvate** («· 
   <Step title="Apri Messaggi audio e premi Crea">
     Si apre **Nuovo messaggio audio** sulla scheda **Sintesi vocale**.
   </Step>
+  <Step title="Ascolta le voci e scegline una">
+    In **Voce** le voci sono divise in **Voci femminili** e **Voci maschili**, in ordine alfabetico. All'apertura è scelta **Rossana**. Premi ▶ accanto a una voce per sentirle dire una frase di prova prima di sceglierla; premilo di nuovo per fermarla. Poi clicca sulla voce: quella scelta ha il bordo verde e un segno di spunta sul volto.
+  </Step>
+  <Step title="Scegli la velocità">
+    In **Velocità di riproduzione dell'audio** scegli **Più lenta**, **Normale** (proposta) o **Più veloce**. «Normale» va bene quasi sempre. Il ▶ delle voci fa già sentire la velocità scelta.
+  </Step>
   <Step title="Dai un nome al messaggio">
     In **Nome messaggio** scrivi un nome che riconoscerai, per esempio `benvenuto` o `chiusura_estiva`. Lettere senza accenti, numeri, spazio, «_» e «-», al massimo 100 caratteri. Gli spazi diventano «_».
   </Step>
-  <Step title="Scegli la voce">
-    In **Tipo di voce** scegli **Voce standard** oppure **Voce naturale**, poi scegli la **Voce**. Cambiando tipo di voce viene proposta la prima voce dell'elenco.
-  </Step>
   <Step title="Scrivi il testo">
-    In **Testo da convertire** scrivi esattamente ciò che deve sentire chi chiama, per esempio «Benvenuti in Rossi Srl. Restate in linea, vi rispondiamo subito.». Al massimo 4000 caratteri. Il testo diventa anche la descrizione del messaggio.
+    In **Testo da convertire** scrivi esattamente ciò che deve sentire chi chiama, per esempio «Benvenuti in Rossi Srl. Restate in linea, vi rispondiamo subito.». Al massimo 3000 caratteri. Il testo diventa anche la descrizione del messaggio. Scrivi gli orari con i due punti, per esempio `14:30`: la voce li legge a parole («14 e 30»; `09:00` si sente «9»), e nel testo restano come li hai scritti.
   </Step>
   <Step title="Premi Genera messaggio">
-    Durante la creazione il bottone dice «Generazione…». Poi torni all'elenco con la conferma «Messaggio "nome" creato con» seguita dalla voce (per esempio «Emia», oppure «Ginevra_11» per una voce naturale).
+    Durante la creazione compare «Generazione dell'audio in corso…» («Può volerci fino a un minuto.») e il bottone dice «Generazione…». Poi torni all'elenco con la conferma «Messaggio "nome" creato con» seguita dalla voce (per esempio «Rossana»).
   </Step>
   <Step title="Ascoltalo">
     Nell'elenco premi il play sulla riga del messaggio. Se non ti convince, aprilo e cambia testo o voce.
@@ -133,8 +136,8 @@ Appena cambi qualcosa compare in basso la barra **Modifiche non salvate** («· 
   <Step title="Apri il messaggio">
     Nell'elenco premi **Modifica** sulla riga, oppure clicca il nome.
   </Step>
-  <Step title="Cambia testo o voce">
-    Correggi **Testo del messaggio** (al massimo 4000 caratteri), oppure scegli un altro **Tipo di voce** o un'altra **Voce**.
+  <Step title="Cambia testo, voce o velocità">
+    Correggi **Testo del messaggio**, oppure scegli un'altra **Voce** e, se vuoi, la **Velocità di riproduzione dell'audio**. Se il messaggio è stato creato con una voce che non è più tra quelle proposte, la trovi in cima all'elenco con la scritta **Voce attuale**: puoi tenerla e cambiare solo il testo.
   </Step>
   <Step title="Premi Salva">
     Il messaggio viene rigenerato. Conferma: «Messaggio "nome" aggiornato.».
@@ -144,7 +147,7 @@ Appena cambi qualcosa compare in basso la barra **Modifiche non salvate** («· 
   </Step>
 </Steps>
 
-Il messaggio **mantiene lo stesso riferimento**: le regole, gli orari, i menù e le musiche che lo usano fanno sentire subito la nuova versione, senza toccarli. Se non cambi né testo né voce, **Salva** non rigenera niente.
+Il messaggio **mantiene lo stesso riferimento**: le regole, gli orari, i menù e le musiche che lo usano fanno sentire subito la nuova versione, senza toccarli. Se non cambi né testo né voce, e la velocità resta **Normale**, **Salva** non rigenera niente. La velocità non viene ricordata: ogni volta che apri il messaggio riparte da **Normale**.
 
 ### Come cambio la descrizione di una registrazione caricata
 
@@ -169,7 +172,7 @@ Il messaggio **mantiene lo stesso riferimento**: le regole, gli orari, i menù e
     Premi **Modifica** sulla riga.
   </Step>
   <Step title="Scegli «Sostituisci con una voce sintetica»">
-    Compaiono l'avviso «L'audio attuale verrà sostituito.» e i campi **Tipo di voce**, **Voce** e **Testo del messaggio**.
+    Compaiono l'avviso «L'audio attuale verrà sostituito.» e i campi **Voce**, **Velocità di riproduzione dell'audio** e **Testo del messaggio**.
   </Step>
   <Step title="Scegli la voce e scrivi il testo">
   </Step>
@@ -241,10 +244,10 @@ Nella riga del messaggio apri il menu **⋯** e scegli **Scarica il file**. Il f
 
 | Campo | Cosa indica | Valori |
 | --- | --- | --- |
+| **Voce** | Chi legge il testo. Con ▶ ascolti una frase di prova. | **Voci femminili**: **Aurora**, **Ginevra**, **Giusy**, **Rossana** (proposta), **Valeria**, **Violetta**. **Voci maschili**: **Antonio**, **Brando**, **Marco**, **Mario**. |
+| **Velocità di riproduzione dell'audio** | Quanto veloce parla la voce nel messaggio | **Più lenta** · **Normale** (proposta) · **Più veloce** |
 | **Nome messaggio** | Il nome con cui lo ritrovi nella libreria e nelle regole. Non si cambia dopo. | Obbligatorio. Al massimo 100 caratteri: lettere senza accenti, numeri, spazio, «_» e «-». Gli spazi diventano «_». |
-| **Tipo di voce** | La famiglia di voci | **Voce standard** (proposta) · **Voce naturale** |
-| **Voce** | Chi legge il testo | Con **Voce standard**: **Emia (neural IT)** (proposta), **Isabella (neural IT)**, **Sara (neural IT)**, **Valeria (neural IT)**, **Diego (neural IT)**, **Matteo (neural IT)**. Con **Voce naturale**: Ginevra e Marco (a video ciascuna con un'indicazione tra parentesi accanto al nome). |
-| **Testo da convertire** | Ciò che la voce legge. Diventa anche la descrizione del messaggio. | Obbligatorio. Al massimo 4000 caratteri. |
+| **Testo da convertire** | Ciò che la voce legge. Diventa anche la descrizione del messaggio. | Obbligatorio. Al massimo 3000 caratteri. |
 
 Bottoni: **Annulla** e **Genera messaggio**.
 
@@ -261,14 +264,17 @@ Bottoni: **Annulla** e **Carica e converti**.
 
 | Campo | Quando c'è | Valori |
 | --- | --- | --- |
-| **Tipo di voce** · **Voce** | Messaggi sintetici, o registrazioni con **Sostituisci con una voce sintetica** | Le stesse della creazione |
-| **Testo del messaggio** | Come sopra | Obbligatorio. Al massimo 4000 caratteri («è ciò che si sente e ciò che compare nella lista dei messaggi») |
+| **Voce** | Messaggi sintetici, o registrazioni con **Sostituisci con una voce sintetica** | Le stesse della creazione, più la **Voce attuale** in cima se il messaggio usa una voce che non è più tra quelle proposte |
+| **Velocità di riproduzione dell'audio** | Come sopra, con una delle voci dell'elenco | **Più lenta** · **Normale** (proposta ogni volta) · **Più veloce** |
+| **Testo del messaggio** | Come sopra | Obbligatorio. Al massimo 3000 caratteri, 4000 se tieni la **Voce attuale** («è ciò che si sente e ciò che compare nella lista dei messaggi») |
 | **Descrizione** | Registrazioni caricate con **Tieni l'audio attuale** | Facoltativa. Al massimo 4000 caratteri |
 
 ## Da sapere
 
 - **Il nome non si cambia.** Né per i messaggi sintetici né per le registrazioni: la pagina del messaggio cambia solo voce, testo o descrizione.
-- **Voce standard o naturale?** Sono due famiglie di voci italiane. Conviene provarle: crea il messaggio, ascoltalo e, se serve, cambia la voce dalla pagina del messaggio con **Salva**.
+- **Quale voce?** Sono tutte voci italiane. Ascoltale con ▶ prima di scegliere: la frase di prova è la stessa per tutte, così le confronti. Se il messaggio finito non ti convince, cambia la voce dalla pagina del messaggio con **Salva**.
+- **Orari nel testo.** Scrivili con i due punti (`14:30`): la voce li legge a parole, «14 e 30». Nel testo e nella descrizione restano come li hai scritti.
+- **Se le voci non rispondono** per qualche minuto, sopra l'elenco compare **Tipo di voce** con **Voce standard** e **Voce naturale**: puoi creare il messaggio con una di quelle (testo fino a 4000 caratteri) oppure riprovare più tardi.
 - **Formati.** Si caricano solo MP3 e WAV. Un file M4A, OGG o di altro tipo va prima convertito sul computer.
 - **Mentre un messaggio suona** con la regola **Riproduco audio**, chi chiama non può premere tasti: per far scegliere con un tasto serve un [menù vocale](/centralino/instradamento/menu-vocali).
 - **Dopo un messaggio la chiamata prosegue** con la regola successiva del numero. Se vuoi che la chiamata si chiuda dopo il messaggio, metti subito sotto la regola **Termina chiamata**.
@@ -292,6 +298,14 @@ Bottoni: **Annulla** e **Carica e converti**.
 
   <Accordion title="Se cambio il testo devo rifare le regole?">
     No. Il messaggio rigenerato mantiene lo stesso riferimento: tutto ciò che lo usa fa sentire subito la nuova versione.
+  </Accordion>
+
+  <Accordion title="Il messaggio non si genera e compare «La voce sta ancora preparando l'audio».">
+    Con un testo lungo la voce può metterci più di un minuto. Aspetta un minuto e premi di nuovo **Genera messaggio** (o **Salva**) con lo stesso testo: l'audio è già pronto e arriva subito.
+  </Accordion>
+
+  <Accordion title="Ho riaperto il messaggio e la velocità è tornata «Normale».">
+    È normale: la velocità non viene ricordata nel messaggio. L'audio salvato resta alla velocità che avevi scelto; se cambi il testo, scegli di nuovo la velocità prima di premere **Salva**.
   </Accordion>
 
   <Accordion title="Ho salvato ma nel pannello sento ancora il vecchio audio.">

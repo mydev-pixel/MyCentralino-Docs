@@ -1,7 +1,7 @@
 ---
 title: "Collegare un dispositivo"
 sidebarTitle: "Collegare un dispositivo"
-description: "La procedura guidata «Associa dispositivo VoIP», passo per passo: app sul cellulare con il QR, MicroSIP su Windows, l'app MyPhone su Mac, telefono da scrivania o cordless, telefono nel browser, e i parametri per configurare a mano."
+description: "La procedura guidata «Associa dispositivo VoIP», passo per passo: l'app MyPhone su iPhone, Windows e Mac, Cloud Softphone su Android, MicroSIP su Windows, telefono da scrivania o cordless, telefono nel browser, e i parametri per configurare a mano."
 keywords:
   - "associa dispositivo VoIP"
   - "collegare telefono"
@@ -13,6 +13,10 @@ keywords:
   - "MicroSIP"
   - "MyPhone"
   - "app per Mac"
+  - "MyPhone per iPhone"
+  - "MyPhone per Windows"
+  - "App Store"
+  - "Microsoft Store"
   - "telefono VoIP"
   - "cordless"
   - "Gigaset"
@@ -56,7 +60,7 @@ Sopra i passi c'è una barra che mostra dove sei. Cambia secondo il dispositivo:
 
 | Dispositivo | Passi |
 | --- | --- |
-| **Cellulare** | Tipo · Sistema · Download · Configura |
+| **Cellulare** | Su iPhone: Tipo · Sistema · Scarica e configura. Su Android: Tipo · Sistema · Download · Configura |
 | **Computer** | Tipo · Sistema · Parametri |
 | **VoIP** | Tipo · Parametri |
 | **WebRTC** | Tipo · Parametri |
@@ -76,8 +80,8 @@ In basso: **Indietro**, **Chiudi** e **Avanti**. **Avanti** si attiva solo dopo 
 
 | Tessera | Sottotitolo | Cosa configuri |
 | --- | --- | --- |
-| **Cellulare** | Android / iPhone | L'app **Cloud Softphone**. |
-| **Computer** | Windows / Mac | **MicroSIP** su Windows, l'app **MyPhone** su Mac. |
+| **Cellulare** | Android / iPhone | L'app **MyPhone** su iPhone, l'app **Cloud Softphone** su Android. |
+| **Computer** | Windows / Mac | L'app **MyPhone** su Mac e su Windows. Su Windows, in alternativa, **MicroSIP**. |
 | **VoIP** | Cordless / scrivania | Un telefono VoIP, per esempio Gigaset, Yealink, Fanvil. |
 | **WebRTC** | Browser | Il telefono nel browser. |
 
@@ -89,18 +93,48 @@ Le tessere attive dipendono dall'interno:
 ## Come fare
 
 <Tabs>
-  <Tab title="Cellulare">
-    Si usa l'app **Cloud Softphone**, per Android e iPhone. La configurazione è automatica, con un QR.
+  <Tab title="iPhone">
+    Si usa **MyPhone**, l'app di MyCentralino, che si scarica dall'App Store. Funziona con iOS 16 o più recente. La procedura mostra due codici QR, uno accanto all'altro: il primo per scaricare l'app, il secondo per configurarla.
+
+    <Steps>
+      <Step title="Scegli Cellulare e iPhone">
+        Al passo 1 scegli **Cellulare** e premi **Avanti**. Alla domanda «Quale smartphone?» scegli **iPhone**, poi **Avanti**. Si apre il passo «MyPhone per iPhone».
+      </Step>
+      <Step title="1 · Scarica l'app">
+        Nel riquadro **1** (**Scarica l'app**) inquadra il QR con la **fotocamera** dell'iPhone: si apre l'App Store sulla pagina di MyPhone. Installa l'app. Se stai guardando il pannello dall'iPhone stesso, tocca **Oppure apri l'App Store**.
+      </Step>
+      <Step title="2 · Configura l'app">
+        Apri MyPhone e inquadra il QR del riquadro **2** (**Configura l'app**) **dall'app**, non dalla fotocamera: MyPhone si configura da sola con i dati dell'interno.
+      </Step>
+      <Step title="Oppure accedi a mano">
+        Se non puoi inquadrare il secondo QR, sotto c'è «Non puoi inquadrarlo? Accedi con:» con **Utente** e **Password**, ognuno con il tasto per copiarlo. Accedi a MyPhone con quei dati.
+      </Step>
+      <Step title="Consenti il microfono">
+        Quando l'iPhone lo chiede, consenti a MyPhone l'uso del microfono: senza, chi è al telefono con te non ti sente.
+      </Step>
+      <Step title="Controlla">
+        Chiudi la finestra: in **Interni** lo stato dell'interno deve diventare **Libero** entro qualche secondo.
+      </Step>
+    </Steps>
+
+    Cosa vede ogni collega nell'app (colleghi, stato, rubrica, interruttori, **Da richiamare**) lo scegli tu, interno per interno. Vedi [App MyPhone](/centralino/telefoni-e-numeri/app-myphone).
+
+    <Warning>
+      Il secondo QR contiene la password dell'interno. Non fotografarlo, non inviarlo e non mostrarlo a chi non deve usare quell'interno.
+    </Warning>
+  </Tab>
+  <Tab title="Android">
+    Si usa l'app **Cloud Softphone**. La configurazione è automatica, con un QR.
 
     <Steps>
       <Step title="Scegli Cellulare">
         Al passo 1 scegli **Cellulare** e premi **Avanti**.
       </Step>
-      <Step title="Scegli il sistema">
-        Alla domanda «Quale smartphone?» scegli **Android** o **iPhone**, poi **Avanti**.
+      <Step title="Scegli Android">
+        Alla domanda «Quale smartphone?» scegli **Android**, poi **Avanti**.
       </Step>
       <Step title="Scarica l'app">
-        Il passo «Scarica Cloud Softphone per Android» (o «per iPhone») mostra un video e il QR dello store («Inquadra il QR»). Inquadralo con la fotocamera del cellulare, oppure, se stai già usando il cellulare, tocca **Google Play** o **App Store**. Installa **Cloud Softphone** e premi **Ho scaricato l'app**.
+        Il passo «Scarica Cloud Softphone per Android» mostra un video e il QR dello store («Inquadra il QR»). Inquadralo con la fotocamera del cellulare, oppure, se stai già usando il cellulare, tocca **Google Play**. Installa **Cloud Softphone** e premi **Ho scaricato l'app**.
       </Step>
       <Step title="Configura con il QR">
         Al passo «Configurazione automatica» compare un secondo QR: «Apri Cloud Softphone, cerca "Scansiona QR" e inquadra questo codice.». Fallo: l'app si configura da sola con i dati dell'interno.
@@ -115,20 +149,40 @@ Le tessere attive dipendono dall'interno:
     </Warning>
   </Tab>
   <Tab title="Computer Windows">
-    Si usa il programma **MicroSIP**.
+    Si usa **MyPhone**, l'app di MyCentralino per Windows, ancora in prova (**Beta**), che si installa dal Microsoft Store. Funziona su Windows 10 e 11 a 64 bit. In alternativa c'è il programma **MicroSIP**.
 
     <Steps>
       <Step title="Scegli Computer">
         Al passo 1 scegli **Computer**, poi **Avanti**.
       </Step>
       <Step title="Scegli Windows">
-        Alla domanda «Quale sistema?» scegli **Windows** (MicroSIP), poi **Avanti**.
+        Alla domanda «Quale sistema?» scegli **Windows** (MyPhone beta · MicroSIP), poi **Avanti**.
       </Step>
+      <Step title="Installa MyPhone dal Microsoft Store">
+        Al passo «Configurazione per Windows» premi **Ottieni MyPhone MyCentralino dal Microsoft Store**: si apre la pagina dell'app nel Microsoft Store. Installala da lì. Poi è lo Store a tenerla aggiornata.
+      </Step>
+      <Step title="Accedi">
+        Apri MyPhone e accedi con **Username** e **Password** del riquadro dei parametri, sotto il bottone. L'username è l'interno assoluto, non il numero breve.
+      </Step>
+      <Step title="Consenti il microfono">
+        Se Windows lo chiede, consenti a MyPhone l'uso del microfono.
+      </Step>
+    </Steps>
+
+    **Se non riesci a usare il Microsoft Store** (per esempio su un computer aziendale dove lo Store è bloccato): sotto il bottone, alla riga «Solo se non riesci a usare il Microsoft Store:», premi **scarica l'installazione dal nostro sito**. Scarichi un file .zip con dentro **MyPhone-Setup.exe**: è la stessa app. Senza lo Store, Windows può dire che l'app è sconosciuta o dannosa: per installarla scegli **Ulteriori informazioni** e poi **Esegui comunque**.
+
+    Cosa vede ogni collega nell'app lo scegli tu, interno per interno. Vedi [App MyPhone](/centralino/telefoni-e-numeri/app-myphone).
+
+    #### Con MicroSIP
+
+    In fondo al passo, alla riga «Preferisci MicroSIP?», ci sono **Scarica MicroSIP** e **Configurazione automatica (.bat)**.
+
+    <Steps>
       <Step title="Installa MicroSIP">
-        Al passo «Configurazione per Windows» premi **Scarica MicroSIP** e installa il programma. Accanto c'è un video con i passi.
+        Premi **Scarica MicroSIP** e installa il programma.
       </Step>
       <Step title="Configurazione automatica">
-        Premi **Auto-config .bat**: il pannello scarica un file. Aprilo sul computer dove hai installato MicroSIP: il file chiude MicroSIP se è aperto, ne **sostituisce la configurazione** con quella dell'interno (gli altri account eventualmente presenti in MicroSIP si perdono) e lo riapre. Se MicroSIP non è installato compare «MicroSIP non trovato. Installalo e poi riesegui questo script.».
+        Premi **Configurazione automatica (.bat)**: il pannello scarica un file. Aprilo sul computer dove hai installato MicroSIP: il file chiude MicroSIP se è aperto, ne **sostituisce la configurazione** con quella dell'interno (gli altri account eventualmente presenti in MicroSIP si perdono) e lo riapre. Se MicroSIP non è installato compare «MicroSIP non trovato. Installalo e poi riesegui questo script.».
       </Step>
       <Step title="Oppure a mano">
         In alternativa inserisci in MicroSIP i parametri mostrati nel riquadro: **Server SIP**, **Porta**, **Username**, **Password**, **Trasporto** (vedi la tabella più sotto).
@@ -202,7 +256,7 @@ Le tessere attive dipendono dall'interno:
 
 ### Nella procedura guidata
 
-Nei passi **Computer Windows** e **VoIP** il riquadro dei parametri mostra quanto segue. Sul Mac la procedura mostra solo **Utente** e **Password**: il resto l'app MyPhone lo sa già.
+Nei passi **Computer Windows** e **VoIP** il riquadro dei parametri mostra quanto segue. Sul Mac e sull'iPhone la procedura mostra solo **Utente** e **Password**: il resto l'app MyPhone lo sa già.
 
 | Parametro | Valore | Note |
 | --- | --- | --- |
@@ -254,15 +308,23 @@ Ogni icona di copia diventa per un attimo una spunta: il valore è negli appunti
   </Accordion>
 
   <Accordion title="Che app uso sul cellulare?">
-    **Cloud Softphone**, per Android e iPhone. La procedura ti porta allo store e poi la configura con il QR.
+    Su iPhone **MyPhone**, l'app di MyCentralino, dall'App Store. Su Android **Cloud Softphone**. In tutti e due i casi la procedura ti porta allo store e poi configura l'app con un QR.
   </Accordion>
 
   <Accordion title="Che app uso sul Mac?">
     **MyPhone**, l'app di MyCentralino, inclusa gratuitamente in tutti gli abbonamenti. Funziona sui Mac con chip Apple (M1 e successivi). Vedi [App MyPhone](/centralino/telefoni-e-numeri/app-myphone).
   </Accordion>
 
+  <Accordion title="Che app uso su Windows?">
+    **MyPhone**, l'app di MyCentralino, dal Microsoft Store: è ancora in prova (**Beta**). In alternativa c'è il programma **MicroSIP**, con la configurazione automatica.
+  </Accordion>
+
+  <Accordion title="Ho inquadrato il secondo QR dell'iPhone con la fotocamera.">
+    Il secondo codice, quello del riquadro **Configura l'app**, va inquadrato da dentro MyPhone, non con la fotocamera. Apri MyPhone e inquadralo da lì, oppure accedi con **Utente** e **Password** mostrati sotto il codice.
+  </Accordion>
+
   <Accordion title="Ho cambiato cellulare: come configuro di nuovo l'app?">
-    Installa Cloud Softphone sul cellulare nuovo e ripeti la procedura (**Cellulare** → sistema → **Ho scaricato l'app** → QR). Se il vecchio cellulare non è più tuo, cambia anche la password con **Rigenera** (in **Interni** → **Modifica**) e riconfigura con la password nuova ogni dispositivo dell'interno.
+    Installa l'app sul cellulare nuovo (MyPhone su iPhone, Cloud Softphone su Android) e ripeti la procedura: **Cellulare** → sistema → QR. Se il vecchio cellulare non è più tuo, cambia anche la password con **Rigenera** (in **Interni** → **Modifica**) e riconfigura con la password nuova ogni dispositivo dell'interno.
   </Accordion>
 
   <Accordion title="Le tessere Cellulare, Computer e VoIP sono grigie.">
@@ -290,7 +352,7 @@ Ogni icona di copia diventa per un attimo una spunta: il valore è negli appunti
   </Card>
 
   <Card title="App MyPhone" icon="headset" href="/centralino/telefoni-e-numeri/app-myphone">
-    L'app per Mac e cosa vede ogni interno.
+    L'app per Mac, Windows e iPhone, e cosa vede ogni interno.
   </Card>
 
   <Card title="Stato interni" icon="chart-line" href="/centralino/telefoni-e-numeri/stato-interni">

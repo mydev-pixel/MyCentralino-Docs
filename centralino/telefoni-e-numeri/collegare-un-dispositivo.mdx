@@ -53,14 +53,14 @@ In testata «Associa dispositivo VoIP» e, sotto, «Interno 201 · SIP 22473»: 
 
 Due schede:
 
-- **Procedura guidata**: i passi per il dispositivo che scegli, con video, link per scaricare l'app o il programma e i parametri da inserire.
+- **Procedura guidata**: i passi per il dispositivo che scegli: i codici QR e i link per scaricare l'app o il programma, i video per i telefoni da scrivania e i parametri da inserire.
 - **Impostazioni SIP interno** (_per i tecnici_): tutti i dati dell'interno in un colpo d'occhio, ognuno con il tasto per copiarlo. Serve a chi configura a mano un telefono VoIP, un softphone o un altro centralino.
 
 Sopra i passi c'è una barra che mostra dove sei. Cambia secondo il dispositivo:
 
 | Dispositivo | Passi |
 | --- | --- |
-| **Cellulare** | Su iPhone: Tipo · Sistema · Scarica e configura. Su Android: Tipo · Sistema · Download · Configura |
+| **Cellulare** | Tipo · Sistema · Scarica e configura |
 | **Computer** | Tipo · Sistema · Parametri |
 | **VoIP** | Tipo · Parametri |
 | **WebRTC** | Tipo · Parametri |
@@ -124,7 +124,7 @@ Le tessere attive dipendono dall'interno:
     </Warning>
   </Tab>
   <Tab title="Android">
-    Si usa l'app **Cloud Softphone**. La configurazione è automatica, con un QR.
+    Si usa l'app **Cloud Softphone**, da Google Play. Come su iPhone, la procedura mostra due codici QR, uno accanto all'altro: il primo per scaricare l'app, il secondo per configurarla.
 
     <Steps>
       <Step title="Scegli Cellulare">
@@ -133,11 +133,11 @@ Le tessere attive dipendono dall'interno:
       <Step title="Scegli Android">
         Alla domanda «Quale smartphone?» scegli **Android**, poi **Avanti**.
       </Step>
-      <Step title="Scarica l'app">
-        Il passo «Scarica Cloud Softphone per Android» mostra un video e il QR dello store («Inquadra il QR»). Inquadralo con la fotocamera del cellulare, oppure, se stai già usando il cellulare, tocca **Google Play**. Installa **Cloud Softphone** e premi **Ho scaricato l'app**.
+      <Step title="1 · Scarica l'app">
+        Si apre il passo «Cloud Softphone per Android». Nel riquadro **1** (**Scarica l'app**) inquadra il QR con la **fotocamera** del telefono: si apre Google Play sulla pagina di Cloud Softphone. Installa l'app. Se stai guardando il pannello dal telefono stesso, tocca **Oppure apri Google Play**.
       </Step>
-      <Step title="Configura con il QR">
-        Al passo «Configurazione automatica» compare un secondo QR: «Apri Cloud Softphone, cerca "Scansiona QR" e inquadra questo codice.». Fallo: l'app si configura da sola con i dati dell'interno.
+      <Step title="2 · Configura l'app">
+        Apri Cloud Softphone, cerca **«Scansiona QR»** e inquadra dall'app il QR del riquadro **2** (**Configura l'app**): l'app si configura da sola con i dati dell'interno. Se non puoi inquadrarlo, sotto il codice c'è «Non puoi inquadrarlo? Nell'app inserisci:» con **ID** (l'interno assoluto seguito da `@MYCENTRALINO`, per esempio `22473@MYCENTRALINO`) e **Password**, ognuno con il tasto per copiarlo.
       </Step>
       <Step title="Controlla">
         Chiudi la finestra: in **Interni** lo stato dell'interno deve diventare **Libero** entro qualche secondo.
@@ -145,7 +145,7 @@ Le tessere attive dipendono dall'interno:
     </Steps>
 
     <Warning>
-      Il QR di configurazione contiene la password dell'interno (sotto il codice la password è nascosta). Non fotografarlo, non inviarlo e non mostrarlo a chi non deve usare quell'interno.
+      Il secondo QR contiene la password dell'interno (sotto il codice la password è nascosta). Non fotografarlo, non inviarlo e non mostrarlo a chi non deve usare quell'interno.
     </Warning>
   </Tab>
   <Tab title="Computer Windows">

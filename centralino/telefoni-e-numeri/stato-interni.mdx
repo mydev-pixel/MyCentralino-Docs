@@ -1,7 +1,7 @@
 ---
 title: "Stato interni"
 sidebarTitle: "Stato interni"
-description: "Quali telefoni sono collegati al centralino adesso, quali sono al telefono e quali no, con l'indirizzo e il modello del dispositivo. Si aggiorna da sola ogni 10 secondi."
+description: "Quali telefoni sono collegati al centralino adesso, quali sono al telefono e quali no, con l'indirizzo, il tipo di collegamento e il modello del dispositivo. Si aggiorna da sola ogni 10 secondi."
 keywords:
   - "stato interni"
   - "telefoni collegati"
@@ -12,12 +12,19 @@ keywords:
   - "chi è al telefono"
   - "modello telefono"
   - "indirizzo IP telefono"
+  - "tipo di collegamento"
+  - "UDP"
+  - "TCP"
+  - "TLS"
+  - "collegamento cifrato"
+  - "lucchetto"
+  - "MyPhone"
   - "FollowMe"
   - "secondo telefono"
   - "monitoraggio interni"
 ---
 
-**Stato interni** mostra, in tempo reale, quali telefoni sono collegati al centralino, quali sono impegnati in una chiamata e quali non sono collegati. Per ogni telefono vedi anche da quale indirizzo di rete è collegato e che modello o app è. È una pagina **solo da guardare**: per collegare o modificare un telefono si usa la pagina **Interni**.
+**Stato interni** mostra, in tempo reale, quali telefoni sono collegati al centralino, quali sono impegnati in una chiamata e quali non sono collegati. Per ogni telefono vedi anche da quale indirizzo di rete è collegato, se il collegamento è cifrato e che modello o app è. È una pagina **solo da guardare**: per collegare o modificare un telefono si usa la pagina **Interni**.
 
 **Dove si trova:** Menu → Monitoraggio → **Stato interni** · `https://cloud.mycentralino.com/estensioni`
 
@@ -57,9 +64,10 @@ Una tessera per telefono. Ogni tessera mostra:
 - un'icona della cornetta, colorata secondo lo stato;
 - il **numero dell'interno**, in grande, e tra parentesi l'interno assoluto;
 - l'etichetta **FollowMe** se è il secondo telefono di un interno;
+- un **lucchetto dorato**, in alto a destra, se il collegamento è cifrato;
 - il nome dell'interno;
-- l'indirizzo di rete e la porta del dispositivo collegato, oppure **non registrato** se non è collegato;
-- il modello del telefono o il nome dell'app con cui è collegato (per esempio il nome del softphone).
+- l'indirizzo di rete del dispositivo collegato, con accanto il tipo di collegamento (**UDP**, **TCP** o **TLS**), oppure **non registrato** se non è collegato;
+- il modello del telefono o il nome dell'app con cui è collegato (per esempio il nome del softphone). Se è la nostra app [MyPhone](/centralino/telefoni-e-numeri/app-myphone), davanti c'è il logo MyCentralino.
 
 Lo stato si legge dal colore della tessera e della cornetta:
 
@@ -102,7 +110,11 @@ Scrivi il numero di interno o il nome nella casella **Cerca per interno, nome o 
 
 ### Come capisco che telefono o app usa un interno
 
-Guarda l'ultima riga della sua tessera: il modello del telefono o il nome dell'app con cui è collegato. Se l'interno non è collegato la riga non c'è.
+Guarda l'ultima riga della sua tessera: il modello del telefono o il nome dell'app con cui è collegato. Il logo MyCentralino davanti indica l'app **MyPhone**. Se l'interno non è collegato la riga non c'è.
+
+### Come capisco se un telefono è collegato in modo cifrato
+
+Guarda la sua tessera: il **lucchetto dorato** in alto a destra e l'etichetta **TLS** accanto all'indirizzo indicano un collegamento cifrato. Con **UDP** o **TCP** il collegamento non è cifrato e il lucchetto non c'è. Il tipo di collegamento si sceglie nella configurazione del telefono o dell'app.
 
 ### Come vedo chi è al telefono adesso
 
@@ -112,6 +124,7 @@ Premi **Al telefono**. Per sapere anche con chi sta parlando e da quanto, usa Mo
 
 - **Qui si contano i telefoni, non gli interni.** Il secondo telefono di un interno (etichetta **FollowMe**) ha una sua tessera, quindi **Tutti** può essere più alto del numero di interni. Il numero di interni è nella pagina **Interni**.
 - **Un interno può essere collegato senza indirizzo visibile.** Alcuni collegamenti (per esempio il telefono nel browser) non mostrano l'indirizzo di rete: la tessera è verde ma la riga dell'indirizzo manca.
+- **Con alcune app per cellulare l'indirizzo non è quello del cellulare**, ma quello del servizio che tiene l'app raggiungibile anche quando è chiusa.
 - **Collegato non vuol dire che squilla per i tuoi numeri**: quale interno squilla quando chiamano lo decidono le [Regole delle chiamate](/centralino/regole/panoramica).
 - **Da qui non si modifica niente.** Per collegare un dispositivo, cambiare nome o password di un interno vai in [Interni](/centralino/telefoni-e-numeri/interni).
 
@@ -119,11 +132,15 @@ Premi **Al telefono**. Per sapere anche con chi sta parlando e da quanto, usa Mo
 
 <AccordionGroup>
   <Accordion title="Che differenza c'è con la pagina Interni?">
-    **Stato interni** è solo da guardare e mostra in più l'indirizzo di rete e il modello di ogni dispositivo collegato. Da **Interni** (Menu → Telefoni e numeri) colleghi i dispositivi e modifichi gli interni.
+    **Stato interni** è solo da guardare e mostra in più l'indirizzo di rete, il tipo di collegamento e il modello di ogni dispositivo collegato. Da **Interni** (Menu → Telefoni e numeri) colleghi i dispositivi e modifichi gli interni.
   </Accordion>
 
   <Accordion title="Cosa vuol dire «FollowMe»?">
     È il **secondo telefono** di un interno: un altro apparecchio, con un suo accesso, che squilla insieme all'interno con lo stesso numero. Nella pagina **Interni** la stessa scheda si chiama «Secondo telefono dell'interno».
+  </Accordion>
+
+  <Accordion title="Cosa vuol dire il lucchetto dorato?">
+    Che il telefono è collegato al centralino in modo cifrato (**TLS**). Accanto all'indirizzo c'è il tipo di collegamento: **UDP**, **TCP** o **TLS**.
   </Accordion>
 
   <Accordion title="Perché qui vedo più telefoni che interni?">

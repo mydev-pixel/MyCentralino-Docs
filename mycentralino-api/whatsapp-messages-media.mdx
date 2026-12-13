@@ -1,0 +1,144 @@
+---
+title: "Scaricare un allegato"
+description: "Il file di un messaggio WhatsApp: vocali, immagini, documenti, video e sticker"
+---
+
+# GET /v1/whatsapp/messages/\{id\}/media
+
+Restituisce il file allegato a un messaggio WhatsApp: un vocale, una foto, un documento, un video o uno sticker. Vale per i messaggi dei clienti e per quelli partiti verso di loro.
+
+Serve, per esempio, a far trascrivere i vocali dei clienti, ad archiviare nel gestionale i documenti che mandano o a mostrare le foto accanto alla conversazione.
+
+Non serve costruire l'indirizzo: ogni messaggio con un file ha già `media.download_url`, nello [storico](/mycentralino-api/whatsapp-conversation-history#campi-del-messaggio) e nei [webhook](/mycentralino-api/whatsapp-webhooks). Basta una GET su quell'indirizzo con la stessa chiave delle altre chiamate. Senza la chiave l'indirizzo non funziona.
+
+## Parametri
+
+| Parametro | Dove | Tipo | Obbligatorio | Descrizione |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | ✅ | L'`id` del messaggio (`wamid.…`), così come arriva nello storico o nel webhook. Il segno `=` alla fine si può lasciare com'è o scrivere `%3D` |
+
+## Richiesta
+
+<CodeGroup>
+
+```bash cURL
+curl -X GET "https://api.mycentralino.com/v1/whatsapp/messages/wamid.HBgMMzkzMzMxMjM0NTY3FQIAEhgUM0VCMEQ1QTk4QzE3RjI2NDQ5ODEA/media" \
+  -H "X-API-KEY: sk_mycentralino_your_api_key" \
+  -o allegato
+```
+
+```php PHP
+<?php
+// $message è un messaggio dello storico o del webhook
+$url = $message['media']['download_url'] ?? null;
+if ($url !== null) {
+    $file = fopen('/percorso/allegato', 'wb');
+    $ch = curl_init($url);
+    curl_setopt_array($ch, [
+        CURLOPT_HTTPHEADER => ['X-API-KEY: sk_mycentralino_your_api_key'],
+        CURLOPT_FILE => $file,
+        CURLOPT_TIMEOUT => 120,
+    ]);
+    curl_exec($ch);
+    $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    $type = curl_getinfo($ch, CURLINFO_CONTENT_TYPE);
+    curl_close($ch);
+    fclose($file);
+    // 200: il file è salvato. Altrimenti il file contiene l'errore in JSON.
+}
+```
+
+```python Python
+import requests
+
+headers = {'X-API-KEY': 'sk_mycentralino_your_api_key'}
+
+# message è un messaggio dello storico o del webhook
+url = (message.get('media') or {}).get('download_url')
+if url:
+    r = requests.get(url, headers=headers, timeout=120)
+    if r.status_code == 200:
+        content_type = r.headers['Content-Type']   # es. audio/ogg
+        with open('allegato', 'wb') as f:
+            f.write(r.content)
+    else:
+        print(r.json()['error'])   # es. {'code': 'media_unavailable', ...}
+```
+
+</CodeGroup>
+
+## Risposta
+
+`200 OK` con il file nel corpo della risposta, non in JSON.
+
+| Header | Cosa contiene |
+| --- | --- |
+| `Content-Type` | Il tipo del file: `audio/ogg` per i vocali, `image/jpeg`, `image/png`, `image/webp`, `video/mp4`, `application/pdf` e così via. Per gli altri tipi di documento è `application/octet-stream`: il tipo dichiarato da chi l'ha mandato è in `media.mime` del messaggio |
+| `Content-Disposition` | `attachment` con il nome del file: quello del documento, se c'è, altrimenti un nome costruito come `audio-184220.ogg` |
+| `Content-Length` | La dimensione in byte |
+
+## Quanto resta disponibile
+
+WhatsApp conserva gli allegati per circa **30 giorni** dall'arrivo del messaggio. Dopo, il file potrebbe non essere più scaricabile e la risposta è `404` con `media_unavailable`.
+
+Il modo più sicuro è scaricare il file appena arriva il webhook `message.received`, e conservarlo nel gestionale se serve più a lungo.
+
+## Esempio: i vocali dal webhook
+
+1. Imposta un [webhook](/mycentralino-api/whatsapp-webhooks) con l'evento `message.received`.
+2. Quando arriva un messaggio con `message.type` uguale a `audio`, leggi `message.media.download_url`.
+3. Scarica il file con la chiave e passalo al tuo servizio di trascrizione: è un normale file `audio/ogg`.
+4. Rispondi al webhook con un `2xx` subito, e scarica il file subito dopo o in un processo a parte: il webhook non aspetta la trascrizione.
+
+```json
+{
+  "event": "message.received",
+  "contact": { "phone": "+393331234567", "name": "Mario Rossi" },
+  "message": {
+    "id": "wamid.HBgMMzkzMzMxMjM0NTY3FQIAEhgUM0IyQTk4QzE3RjI2NDQ5ODFFRDcA",
+    "direction": "in",
+    "type": "audio",
+    "text": "[audio]",
+    "media": {
+      "type": "audio",
+      "mime": "audio/ogg; codecs=opus",
+      "filename": null,
+      "download_url": "https://api.mycentralino.com/v1/whatsapp/messages/wamid.HBgMMzkzMzMxMjM0NTY3FQIAEhgUM0IyQTk4QzE3RjI2NDQ5ODFFRDcA/media"
+    },
+    "author": "customer",
+    "status": "received"
+  }
+}
+```
+
+Il webhook qui sopra è accorciato: il formato completo è nella pagina dei [webhook](/mycentralino-api/whatsapp-webhooks).
+
+## Errori
+
+Gli errori arrivano in JSON, come nelle altre rotte.
+
+### 400 - invalid_message_id
+
+L'`id` non ha il formato di un messaggio WhatsApp. Usa il campo `id` dello storico o del webhook, oppure direttamente `media.download_url`.
+
+### 404 - message_not_found
+
+Nessun messaggio con questo `id` sui numeri collegati all'account. Succede anche se il numero è stato scollegato da MyFlow.
+
+### 404 - no_media
+
+Il messaggio non ha un file: è un testo, una posizione, un contatto, oppure un allegato di tipo `media`, di cui WhatsApp non ha passato il file. In questi casi il messaggio ha `media` uguale a `null`, oppure `media.download_url` uguale a `null`.
+
+### 404 - media_unavailable
+
+WhatsApp non conserva più il file: sono passati circa 30 giorni dal messaggio. Non serve riprovare.
+
+### 413 - media_too_large
+
+Il file supera i 100 MB.
+
+### 502 - media_fetch_failed
+
+WhatsApp non ha restituito il file in quel momento. Riprova fra qualche minuto.
+
+Gli errori comuni a tutte le rotte sono nell'[introduzione](/mycentralino-api/whatsapp-introduction#codici-di-errore).

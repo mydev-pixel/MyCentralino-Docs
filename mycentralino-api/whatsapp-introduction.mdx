@@ -10,6 +10,7 @@ Con **MyFlow API** il tuo gestionale o CRM lavora sullo stesso WhatsApp di MyFlo
 - **mandare messaggi** ai clienti dai numeri WhatsApp dell'azienda: testo libero per rispondere, template per scrivere per primo;
 - **ricevere i messaggi** dei clienti appena arrivano, con i [webhook](/mycentralino-api/whatsapp-webhooks), insieme agli esiti di consegna e lettura;
 - **leggere lo storico** della conversazione con un cliente, anche quella passata;
+- **scaricare gli allegati** dei messaggi: vocali, foto e documenti, per esempio per trascrivere i vocali;
 - **creare template** e sapere quando Meta li approva o li rifiuta;
 - **lanciare campagne** marketing verso molti contatti;
 - **tenere allineati i contatti**: nomi, etichette e campi personalizzati;
@@ -105,6 +106,7 @@ Le pone Meta e valgono per tutti, dal pannello come dall'API:
 | POST | [`/v1/whatsapp/templates`](/mycentralino-api/whatsapp-templates-create) | Crea un template e lo manda in approvazione a Meta |
 | POST | [`/v1/whatsapp/messages`](/mycentralino-api/whatsapp-messages-send) | Manda un testo o un template a un cliente |
 | GET | [`/v1/whatsapp/conversations/{phone}/messages`](/mycentralino-api/whatsapp-conversation-history) | Lo storico della conversazione con un cliente |
+| GET | [`/v1/whatsapp/messages/{id}/media`](/mycentralino-api/whatsapp-messages-media) | Il file di un messaggio: vocale, foto, documento, video |
 | GET | [`/v1/whatsapp/contacts`](/mycentralino-api/whatsapp-contacts-list) | I contatti, con ricerca e filtri |
 | GET | [`/v1/whatsapp/contacts/fields`](/mycentralino-api/whatsapp-contacts-fields) | Etichette e campi personalizzati disponibili |
 | GET | [`/v1/whatsapp/contacts/{phone}`](/mycentralino-api/whatsapp-contacts-detail) | Un contatto |
@@ -136,6 +138,12 @@ I messaggi in arrivo, gli esiti di consegna e gli esiti dei template li spedisce
 1. Imposta un [webhook](/mycentralino-api/whatsapp-webhooks) con l'evento `message.received`: a ogni messaggio di un cliente il gestionale riceve testo, numero e nome.
 2. Rispondi con [POST /v1/whatsapp/messages](/mycentralino-api/whatsapp-messages-send) e `"type": "text"`, entro 24 ore dall'ultimo messaggio del cliente.
 3. Per mostrare la conversazione intera leggi lo [storico](/mycentralino-api/whatsapp-conversation-history).
+
+### Trascrivere i vocali dei clienti
+
+1. Imposta un [webhook](/mycentralino-api/whatsapp-webhooks) con l'evento `message.received`.
+2. Quando arriva un messaggio di tipo `audio`, scarica il file da `media.download_url` con la [rotta degli allegati](/mycentralino-api/whatsapp-messages-media): è un file `audio/ogg`.
+3. Passalo al tuo servizio di trascrizione. Fallo presto: WhatsApp conserva gli allegati per circa 30 giorni.
 
 ### Mandare avvisi e promemoria
 1. Scegli un template `UTILITY` approvato con [GET /v1/whatsapp/templates](/mycentralino-api/whatsapp-templates-list), oppure [creane uno](/mycentralino-api/whatsapp-templates-create).

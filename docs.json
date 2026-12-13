@@ -305,6 +305,7 @@
                 "pages": [
                   "mycentralino-api/whatsapp-messages-send",
                   "mycentralino-api/whatsapp-conversation-history",
+                  "mycentralino-api/whatsapp-messages-media",
                   "mycentralino-api/whatsapp-templates-list",
                   "mycentralino-api/whatsapp-templates-create"
                 ]

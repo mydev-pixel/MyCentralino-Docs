@@ -99,6 +99,8 @@ Ogni avviso ha `version` (oggi `1`), `event` e `occurred_at`, cioè quando l'avv
 
 In `message.sent`, `direction` è `out` e `author` dice chi l'ha mandato: `operator`, `phone_app`, `ai`, `automation`, `campaign`, `pbx`, `crm` o `other`. Anche i messaggi mandati dal tuo gestionale con l'API tornano come `message.sent`, con `author` `crm`: se non ti servono, scartali.
 
+Se il messaggio ha un file, per esempio un vocale o una foto, `message.media.download_url` è l'indirizzo da cui [scaricarlo](/mycentralino-api/whatsapp-messages-media) con la chiave API. Il file non è dentro l'avviso: scaricalo dopo aver risposto al webhook, e presto, perché WhatsApp conserva gli allegati per circa 30 giorni.
+
 ### message.status
 
 ```json

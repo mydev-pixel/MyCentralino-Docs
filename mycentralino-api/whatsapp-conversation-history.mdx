@@ -97,7 +97,8 @@ print(len(messages))
       "media": {
         "type": "image",
         "mime": "image/jpeg",
-        "filename": null
+        "filename": null,
+        "download_url": "https://api.mycentralino.com/v1/whatsapp/messages/wamid.HBgMMzkzMzMxMjM0NTY3FQIAEhgUM0VCMEQ1QTk4QzE3RjI2NDQ5ODEA/media"
       },
       "author": "customer",
       "status": "received",
@@ -138,7 +139,7 @@ Il messaggio ha lo stesso formato dentro i [webhook](/mycentralino-api/whatsapp-
 | `type` | string | Il tipo di messaggio. I più comuni: `text`, `template`, `image`, `video`, `audio`, `document`, `sticker`, `media` (un allegato di cui non c'è il file), `location`, `contacts`, `interactive` (risposta a un bottone o a un elenco). Possono comparire anche `order`, `unsupported` (un tipo che WhatsApp non inoltra) e `unknown`: trattali come messaggi da guardare nel pannello |
 | `text` | string \| null | Il testo del messaggio. Per un template è il testo con le variabili già riempite. Per allegati e altri tipi è una descrizione tra parentesi quadre, seguita dalla didascalia o dal nome del file se ci sono: `[immagine] La ricetta del medico`, `[audio]`, `[documento] referto.pdf`, `[posizione]`, `[contatto]`. Per la risposta a un bottone è il testo del bottone. `null` se non c'è testo |
 | `template` | string \| null | Il nome del template, solo per i messaggi di tipo `template` |
-| `media` | object \| null | Per immagini, video, audio, documenti, sticker e `media`: `type`, `mime` (es. `image/jpeg`) e `filename` (il nome del file, per i documenti). Il file non si scarica dall'API |
+| `media` | object \| null | Per immagini, video, audio, documenti, sticker e `media`: `type`, `mime` (il tipo dichiarato da chi l'ha mandato, es. `image/jpeg`; per i vocali `audio/ogg; codecs=opus`), `filename` (il nome del file, per i documenti) e `download_url`, l'indirizzo da cui [scaricare il file](/mycentralino-api/whatsapp-messages-media) con la stessa chiave. `download_url` è `null` per il tipo `media`, di cui WhatsApp non ha passato il file |
 | `author` | string | Chi l'ha scritto (vedi sotto) |
 | `status` | string | `received` per i messaggi del cliente. Per quelli inviati: `sent` (partito), `delivered` (consegnato sul telefono), `read` (letto), `failed` (non consegnato) |
 | `error` | object \| null | Solo per gli invii non riusciti: `code` (il codice di Meta) e `title` (la spiegazione in italiano) |

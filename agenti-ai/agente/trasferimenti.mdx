@@ -1,7 +1,7 @@
 ---
 title: "Trasferimenti dell'agente"
 sidebarTitle: "Trasferimenti"
-description: "Quando e a chi l'agente AI passa la chiamata: a un interno, a una coda o a un cellulare, con o senza presentazione, oppure a un altro agente AI."
+description: "Quando e a chi l'agente AI passa la chiamata: a un interno, a una coda o a un cellulare, con o senza presentazione e per quanti secondi far squillare, oppure a un altro agente AI."
 keywords:
   - "trasferimento chiamata agente"
   - "passare la chiamata"
@@ -11,6 +11,9 @@ keywords:
   - "presenta la chiamata"
   - "trasferimento con presentazione"
   - "trasferimento dinamico"
+  - "quanto far squillare"
+  - "tempo di squillo"
+  - "secondi di squillo"
   - "passaggio a un altro agente"
   - "smistamento chiamate ai"
   - "musica d'attesa trasferimento"
@@ -34,6 +37,7 @@ Il titolo è **Passaggio a una persona** — «Quando e verso chi l'agente passa
 1. la **modalità**: **Classico** oppure **Dinamico**;
 2. i numeri (in **Classico**) o la condizione (in **Dinamico**);
 3. l'interruttore **Presenta la chiamata prima di passarla**;
+4. **Quanto far squillare**;
 4. il **Suono mentre la chiamata viene passata**;
 5. il **Passaggio a un altro agente**.
 
@@ -89,6 +93,18 @@ Quando l'interruttore è acceso compare l'avviso: «La destinazione non deve ris
 
 Se al salvataggio leggi «Il trasferimento con presentazione non può essere attivato: nel centralino esiste già una regola che usa la stessa estensione. Contatta l'assistenza.», il tuo centralino ha già una configurazione che impedisce la presentazione: scrivi all'assistenza.
 
+## Quanto far squillare
+
+Per quanti secondi squilla il collega prima che la chiamata risulti senza risposta. Le scelte sono **15 secondi**, **20 secondi**, **25 secondi**, **30 secondi**, **45 secondi** e **60 secondi**. L'elenco compare quando c'è almeno un numero di inoltro oppure in **Dinamico**.
+
+- Con **Presenta la chiamata prima di passarla** accesa la scelta proposta è **20 secondi**. Il tempo conta solo lo squillo: la presentazione e il tasto **1** vengono dopo la risposta e non lo consumano.
+- Con la presentazione spenta la scelta proposta è **45 secondi**: il telefono squilla quanto squillerebbe per una chiamata normale. Con un altro valore, se nessuno risponde entro quel tempo l'agente riprende a parlare con chi chiama e prova il numero successivo adatto alla stessa richiesta, se c'è.
+- Se accendi o spegni la presentazione senza aver cambiato la scelta, passa da sola da **45 secondi** a **20 secondi** e viceversa.
+
+Sotto l'elenco leggi «Interni e cellulari squillano al massimo 45 secondi.»: con **60 secondi** un interno o un cellulare smette comunque di squillare dopo 45 secondi.
+
+Se al salvataggio leggi «Lo squillo scelto non può essere usato su questo centralino: lascia 45 secondi oppure contatta l'assistenza.», il tuo centralino ha una configurazione che lo impedisce: lascia **45 secondi** oppure scrivi all'assistenza.
+
 ## Suono mentre la chiamata viene passata
 
 «Lo sente chi chiama mentre l'agente gli passa la chiamata.» Le scelte sono **Nessuno (silenzio)** (proposta), **Tastiera che digita**, **Musica d'attesa 1**, **Musica d'attesa 2**, **Musica d'attesa 3**, **Musica d'attesa 4**. Il tasto accanto all'elenco fa ascoltare il suono scelto.
@@ -130,6 +146,9 @@ Premi **\+ Aggiungi** e compila la riga:
   <Step title="Scegli la presentazione">
     Se vuoi che il collega sappia chi chiama prima di rispondere, accendi **Presenta la chiamata prima di passarla**.
   </Step>
+  <Step title="Scegli quanto far squillare">
+    In **Quanto far squillare** scegli per quanti secondi far squillare il collega. Se non sai cosa scegliere, lascia la scelta proposta.
+  </Step>
   <Step title="Salva e prova">
     Premi **Salva agente**. Fai una telefonata di prova chiedendo proprio quella cosa.
   </Step>
@@ -169,7 +188,8 @@ Premi **\+ Aggiungi** e compila la riga:
 ## Da sapere
 
 - Scrivi nel copione le stesse situazioni che metti in **Quando trasferire qui**: l'agente decide meglio se le due cose dicono la stessa cosa (vedi [Istruzioni e voce](/agenti-ai/agente/istruzioni-e-voce)).
-- Con la presentazione accesa o in **Dinamico**, l'agente è istruito a trasferire solo quando chi chiama deve parlare subito con una persona: se basta raccogliere i dati o fissare un appuntamento, completa la chiamata da solo.
+- Con la presentazione accesa, con uno squillo diverso da **45 secondi** o in **Dinamico**, l'agente è istruito a trasferire solo quando chi chiama deve parlare subito con una persona: se basta raccogliere i dati o fissare un appuntamento, completa la chiamata da solo.
+- Con la presentazione accesa, o con la presentazione spenta e uno squillo diverso da **45 secondi**, sul telefono dell'interno compare come nome «AI» seguito dal nome di chi chiama, oppure «AI chiamata» se il nome non si conosce.
 - Dopo un trasferimento a numero, nel riassunto di fine chiamata può comparire la riga **Risposta**: vedi [Dopo la chiamata](/agenti-ai/agente/dopo-la-chiamata).
 - Dopo un **Passaggio a un altro agente**, il riassunto e i dati di fine chiamata li manda solo l'agente che ha chiuso la conversazione, con le sue impostazioni di **Riassunto e notifiche**.
 
@@ -189,7 +209,11 @@ Premi **\+ Aggiungi** e compila la riga:
   </Accordion>
 
   <Accordion title="Cosa succede se il collega non risponde?">
-    Con **Presenta la chiamata prima di passarla** accesa, l'agente riprende a parlare con chi chiama: prova un altro numero adatto, se c'è, altrimenti propone di lasciare un messaggio o di essere richiamato. Senza presentazione l'esito dipende dalla destinazione (una coda, per esempio, può tenere chi chiama in attesa). Se vuoi che l'agente riprenda la chiamata quando nessuno risponde, accendi la presentazione.
+    Con **Presenta la chiamata prima di passarla** accesa, oppure con **Quanto far squillare** diverso da **45 secondi**, finito lo squillo l'agente riprende a parlare con chi chiama: prova un altro numero adatto, se c'è, altrimenti propone di lasciare un messaggio o di essere richiamato. Con la presentazione spenta e **45 secondi** l'esito dipende dalla destinazione (una coda, per esempio, può tenere chi chiama in attesa). Se vuoi che l'agente riprenda la chiamata quando nessuno risponde, accendi la presentazione oppure scegli un altro tempo in **Quanto far squillare**.
+  </Accordion>
+
+  <Accordion title="La presentazione consuma il tempo di squillo?">
+    No. **Quanto far squillare** conta solo lo squillo: la presentazione parte quando il collega risponde. Se non preme nessun tasto, la sente una seconda volta.
   </Accordion>
 
   <Accordion title="Il collega sente chi sta chiamando prima di rispondere?">

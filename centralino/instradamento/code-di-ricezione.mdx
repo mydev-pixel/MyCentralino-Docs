@@ -18,6 +18,8 @@ keywords:
   - "a rotazione"
   - "annuncio posizione"
   - "chiamate abbandonate"
+  - "operatori occupati"
+  - "operatore al telefono"
 ---
 
 Una **Coda di ricezione** raccoglie più **operatori**, cioè più interni (telefoni) del centralino, che rispondono alle stesse chiamate. Quando la chiamata entra in coda gli operatori squillano nell'ordine che hai scelto, e chi chiama aspetta in linea con la musica d'attesa finché qualcuno risponde o finché scade il tempo massimo.
@@ -233,6 +235,7 @@ Zona **Annunci al chiamante**:
 | **Audio specifico della coda** | A video: «Riproduci un messaggio dedicato a questa coda al posto di quello generico.». In pratica serve all'operatore: quando risponde sente prima un messaggio (per esempio «Chiamata dal numero commerciale»), poi viene collegato a chi chiama. Il messaggio si sceglie nelle regole del numero con **Riproduci audio per operatore**, da mettere prima di **Inoltra la chiamata a una coda di ricezione**. | Spenta |
 | **Segnala le chiamate perse sui telefoni** | «Mostra una notifica di chiamata non risposta ai telefoni della coda quando nessuno risponde.» | Attiva |
 | **Squilla anche se l'interno è occupato** | «Prova a passare la chiamata anche a operatori già impegnati in altre telefonate.» | Spenta |
+| **Se sono tutti al telefono, passa alla regola successiva** | Quando tutti gli operatori della coda sono già in un'altra telefonata, chi chiama non resta in attesa: la chiamata prosegue subito con la regola successiva del numero. Vale anche per chi sta già aspettando, se nel frattempo gli operatori diventano tutti occupati. Non si usa insieme a **Squilla anche se l'interno è occupato**: se accendi una delle due, l'altra si spegne. Un operatore che ha una chiamata in attesa, o a cui squilla una seconda chiamata mentre parla, non conta come al telefono. | Spenta |
 
 Zona **Notifiche**:
 
@@ -249,7 +252,7 @@ Se l'indirizzo email non è valido compare «Scrivi un indirizzo email valido, e
 
 - **Gli operatori sono gli interni** del centralino: telefoni fissi, app sul cellulare o sul computer. Un interno può stare in più code.
 - **Le impostazioni sono della coda, non della regola.** La regola **Inoltra la chiamata a una coda di ricezione** sceglie solo la coda («Il timeout e tutti gli altri parametri sono quelli configurati nella coda.»). Quando salvi la coda, le regole dei numeri e dei servizi interni che la usano si aggiornano. Nel pannello della regola, per ogni coda, vedi quanti operatori ha e l'«attesa max» in secondi.
-- **Dopo la coda serve una riserva.** Quando scade il **Tempo massimo in attesa**, o se la coda è piena, la chiamata prosegue con la regola successiva del numero. Metti dopo la coda una segreteria o un inoltro: vedi [Segreterie](/centralino/strumenti/segreterie).
+- **Dopo la coda serve una riserva.** Quando scade il **Tempo massimo in attesa**, o se la coda è piena, la chiamata prosegue con la regola successiva del numero. Lo stesso succede quando gli operatori sono tutti al telefono, se hai acceso **Se sono tutti al telefono, passa alla regola successiva**. Metti dopo la coda una segreteria o un inoltro: vedi [Segreterie](/centralino/strumenti/segreterie).
 - **Una coda senza operatori** lascia chi chiama senza risposta: il riquadro ambra in cima all'elenco te lo segnala.
 - **Il nome non si cambia.** Per un nome diverso crea una nuova coda, mettila nelle regole al posto della vecchia ed elimina la vecchia.
 - **Le statistiche** delle code sono in [Analisi chiamate code](/centralino/monitoraggio/analisi-chiamate-code).
@@ -270,7 +273,11 @@ Se l'indirizzo email non è valido compare «Scrivi un indirizzo email valido, e
   </Accordion>
 
   <Accordion title="Un operatore è già al telefono: gli arriva un'altra chiamata della coda?">
-    Solo se nella coda è attiva **Squilla anche se l'interno è occupato** (in **Impostazioni avanzate**).
+    Solo se nella coda è attiva **Squilla anche se l'interno è occupato** (in **Impostazioni avanzate**). Altrimenti la chiamata aspetta in coda finché un operatore si libera o finché scade il **Tempo massimo in attesa**.
+  </Accordion>
+
+  <Accordion title="Se sono tutti al telefono, posso far passare subito la chiamata alla regola successiva?">
+    Sì. Apri la coda → **Impostazioni avanzate** → spunta **Se sono tutti al telefono, passa alla regola successiva** → **Salva**. Chi chiama non aspetta: la chiamata va subito alla regola che segue la coda nel numero, per esempio la segreteria.
   </Accordion>
 
   <Accordion title="Che differenza c'è tra «Tutti insieme» e «A rotazione»?">

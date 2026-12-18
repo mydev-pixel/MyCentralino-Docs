@@ -1,7 +1,7 @@
 ---
 title: "I tuoi numeri"
 sidebarTitle: "I tuoi numeri"
-description: "I numeri su cui il centralino riceve le chiamate: se funzionano, dove va ognuno, come collegare un numero che hai con un altro operatore, spegnerlo, riaccenderlo, usarlo anche per chiamare o eliminarlo."
+description: "I numeri su cui il centralino riceve le chiamate: se funzionano, dove va ognuno, quante chiamate simultanee reggono, come collegare un numero che hai con un altro operatore, spegnerlo, riaccenderlo, usarlo anche per chiamare o eliminarlo."
 keywords:
   - "i tuoi numeri"
   - "numeri"
@@ -19,9 +19,12 @@ keywords:
   - "credenziali SIP operatore"
   - "chiamate in uscita con lo stesso numero"
   - "numero senza operatore"
+  - "chiamate simultanee"
+  - "più chiamate insieme"
+  - "trovano occupato"
 ---
 
-In **I tuoi numeri** trovi i numeri di telefono su cui il centralino riceve le chiamate: i numeri MyCentralino e quelli che hai con un altro operatore e hai collegato al centralino. Per ognuno vedi se funziona e **dove va**, cioè quante regole decidono cosa succede quando qualcuno lo chiama.
+In **I tuoi numeri** trovi i numeri di telefono su cui il centralino riceve le chiamate: i numeri MyCentralino e quelli che hai con un altro operatore e hai collegato al centralino. Per ognuno vedi se funziona, **dove va**, cioè quante regole decidono cosa succede quando qualcuno lo chiama, e quante **chiamate simultanee** può ricevere.
 
 **Dove si trova:** Menu → Telefoni e numeri → **I tuoi numeri** · `https://cloud.mycentralino.com/numeri-voip`
 
@@ -41,7 +44,7 @@ Il titolo **I tuoi numeri** con la frase «I numeri su cui ricevi le chiamate e 
 
 A destra:
 
-- **ⓘ** (**Come funziona**): una breve spiegazione e quanti numeri consente il tuo piano («Il tuo piano consente fino a N numerazioni: ne hai configurate M.»);
+- **ⓘ** (**Come funziona**): una breve spiegazione, che cosa sono le **Chiamate simultanee** e quanti numeri consente il tuo piano («Il tuo piano consente fino a N numerazioni: ne hai configurate M.»);
 - **Collega un numero di un altro operatore**: apre il modulo per collegare un numero che resta con il tuo operatore. Quando hai raggiunto i numeri compresi nel piano, al suo posto compare **Numeri del piano esauriti**;
 - **Richiedi un numero**: apre la richiesta di un numero nuovo MyCentralino. Vedi [Richieste di numeri](/centralino/telefoni-e-numeri/richieste-di-numeri).
 
@@ -54,6 +57,7 @@ Sotto: la ricerca **Cerca un numero o un nome…** e l'ordine **Numero A–Z** /
 | **Numero** | Il numero, con il tasto **Copia telefono**. |
 | **Nome** | La descrizione che hai dato al numero. |
 | **Dove va** | Quante regole ha il numero, per esempio «3 regole ›»: un clic apre le sue regole. Se non ne ha, in ambra: **Nessuna regola · non risponde**, anche questo cliccabile. |
+| **Chiamate simultanee** | Quante persone possono chiamare il numero nello stesso momento senza trovare occupato: 5 di serie, di più se sono state aumentate. Accanto c'è **Aumenta ›**, che apre la finestra **Chiamate simultanee** di [Aggiungi funzionalità](/centralino/moduli/aggiungi-funzionalita) con il numero già scelto; compare se puoi usare **Aggiungi funzionalità**. Sui numeri spenti compare «—». |
 | **Stato** | Se il numero funziona (vedi la tabella qui sotto). |
 | **Azioni** | **Modifica**, **Riaccendi** o «gestito da noi», più il menu **…** con le altre azioni. |
 
@@ -188,6 +192,22 @@ Per riaccenderlo premi **Riaccendi** nella riga e poi **Riattiva** nella finestr
 
 Le linee e quali interni le usano sono in [Numeri in uscita](/centralino/telefoni-e-numeri/numeri-in-uscita).
 
+### Come faccio a ricevere più chiamate insieme su un numero
+
+Se chi ti chiama trova occupato perché il numero sta già ricevendo tutte le chiamate che regge, aumenta le sue **Chiamate simultanee**. L'aumento vale solo per quel numero.
+
+<Steps>
+  <Step title="Guarda quante ne regge oggi">
+    In **I tuoi numeri** guarda la colonna **Chiamate simultanee** del numero. La stessa colonna c'è anche in [Regole delle chiamate](/centralino/regole/panoramica).
+  </Step>
+  <Step title="Premi Aumenta">
+    Premi **Aumenta ›** accanto al valore. Si apre **Aggiungi funzionalità** con la finestra **Chiamate simultanee** e il numero già scelto.
+  </Step>
+  <Step title="Scegli e conferma">
+    In **Quante chiamate insieme** trovi solo i livelli più alti di quello di oggi, più **Me ne servono di più** per una quotazione. Il prezzo è indicato nella finestra prima della conferma. I passi completi sono in [Aggiungi funzionalità](/centralino/moduli/aggiungi-funzionalita).
+  </Step>
+</Steps>
+
 ### Come elimino un numero
 
 <Steps>
@@ -305,6 +325,6 @@ In modifica compare la nota «Se cambi tipo, reinserisci la password».
   </Card>
 
   <Card title="Aggiungi funzionalità" icon="gear" href="/centralino/moduli/aggiungi-funzionalita">
-    Più numeri nel piano.
+    Più numeri nel piano e più chiamate simultanee.
   </Card>
 </CardGroup>

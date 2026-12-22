@@ -162,7 +162,7 @@ In breve, dalla guida a video: al termine di ogni chiamata elaborata parte **un 
 
 ### Chiamate in uscita
 
-«Scegli su quali linee in uscita analizzare le chiamate e dove mandare i risultati.» In alto «N su M linee con l'analisi attiva». Ogni riga **Provider …** ha lo stato **Analisi attiva** o **Non attiva**; un clic la apre. Sotto il nome c'è la descrizione, se presente; «Da configurare» indica una linea non ancora impostata. Ogni linea si salva per conto suo con **Salva configurazione**: compare «Salvato. Le nuove impostazioni sono già attive.» Una modifica non salvata si perde se lasci la pagina.
+«Scegli su quali linee in uscita analizzare le chiamate e dove mandare i risultati.» In alto «N su M linee con l'analisi attiva». Ogni riga **Provider …** ha lo stato **Analisi attiva** o **Non attiva**; un clic la apre. Sotto il nome c'è la descrizione, se presente; «Da configurare» indica una linea non ancora impostata. Per salvare una linea con l'analisi accesa va spuntata la casella **Dichiaro che le persone chiamate vengono informate della registrazione**: si fa una volta per linea, poi al suo posto compare «Dichiarazione data il …». Ogni linea si salva per conto suo con **Salva configurazione**: compare «Salvato. Le nuove impostazioni sono già attive.» Una modifica non salvata si perde se lasci la pagina.
 
 ### Conservazione
 
@@ -262,7 +262,7 @@ I campi del passaggio sono descritti in [Passaggi: notifiche e moduli](/centrali
     Analisi Chiamate AI → **Chiamate in uscita** → clicca la riga **Provider …**.
   </Step>
   <Step title="Accendi l'analisi">
-    Accendi **Analisi AI abilitata** e scegli **Cosa produrre**. Con **Trascrizione, riassunto e analisi** scegli anche il **Profilo di analisi**.
+    Accendi **Analisi AI abilitata**, leggi e spunta la dichiarazione sulla registrazione, poi scegli **Cosa produrre**. Con **Trascrizione, riassunto e analisi** scegli anche il **Profilo di analisi**.
   </Step>
   <Step title="Scegli dove mandare i risultati">
     Se vuoi, accendi **Notifica email** (con **Indirizzo email** e **Nome servizio**) e/o **Webhook**.
@@ -325,6 +325,7 @@ I campi del passaggio sono descritti in [Passaggi: notifiche e moduli](/centrali
 | Campo | Cosa indica | Valori |
 | --- | --- | --- |
 | **Analisi AI abilitata** | «Analizza le chiamate che escono da questa linea». | Acceso · spento |
+| **Dichiaro che le persone chiamate vengono informate della registrazione** | La registrazione inizia quando la persona risponde e il centralino non riproduce nessun avviso: informarla spetta a te. | Obbligatoria con l'analisi accesa |
 | **Cosa produrre** | Cosa fa l'AI su queste chiamate. | **Solo trascrizione** · **Trascrizione e riassunto** · **Trascrizione, riassunto e analisi** |
 | **Profilo di analisi** | Il profilo da usare (solo con l'analisi). | Un tuo profilo |
 | **Notifica email** | «Ricevi i risultati via email»: con **Indirizzo email** e **Nome servizio**. | Acceso · spento |

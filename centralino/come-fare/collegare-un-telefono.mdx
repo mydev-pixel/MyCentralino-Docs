@@ -35,7 +35,7 @@ Questa guida ti porta da un interno «Non collegato» a un telefono che squilla 
 ## Prima di cominciare
 
 - **Ti serve l'accesso** a **Telefoni e numeri**. Il titolare dell'account lo ha sempre.
-- **Un interno libero.** Gli interni non si creano dalla pagina Interni: se ti servono interni in più si aggiungono da **Aggiungi funzionalità**. Vedi [Aggiungi funzionalità](/centralino/moduli/aggiungi-funzionalita).
+- **Un interno libero.** Ogni interno funziona con un solo dispositivo alla volta: per due telefoni servono due interni. Gli interni non si creano dalla pagina Interni: se ti servono interni in più si aggiungono da **Aggiungi funzionalità**. Vedi [Aggiungi funzionalità](/centralino/moduli/aggiungi-funzionalita).
 - **Internet sul dispositivo.** Il centralino è in cloud: il telefono, l'app o il computer devono essere connessi a internet.
 - **Il dispositivo a portata di mano**: il cellulare (per inquadrare i codici QR), il computer su cui installare il programma, oppure il telefono da scrivania con il suo pannello di configurazione.
 
@@ -49,8 +49,8 @@ Questa guida ti porta da un interno «Non collegato» a un telefono che squilla 
   <Step title="Apri Interni">
     Vedi una scheda per ogni interno, con il numero breve, lo stato e il nome.
   </Step>
-  <Step title="Associa dispositivo VoIP">
-    Sulla scheda dell'interno premi **Associa dispositivo VoIP**. In alternativa usa il bottone verde **Associa dispositivo VoIP** in alto e scegli l'interno nella finestra «A quale interno vuoi associare un dispositivo?».
+  <Step title="Associa dispositivo">
+    Sulla scheda dell'interno premi **Associa dispositivo**. Se l'interno è già collegato, al suo posto c'è **Cambia dispositivo**: il dispositivo nuovo sostituisce quello di adesso. In alternativa usa il bottone verde **Associa dispositivo VoIP** in alto e scegli l'interno nella finestra «A quale interno vuoi associare un dispositivo?».
   </Step>
   <Step title="Scegli il dispositivo">
     Alla domanda «Quale dispositivo vuoi configurare?» scegli **Cellulare** (Android / iPhone), **Computer** (Windows / Mac), **VoIP** (Cordless / scrivania) oppure **WebRTC** (Browser), poi premi **Avanti**.
@@ -65,6 +65,10 @@ Questa guida ti porta da un interno «Non collegato» a un telefono che squilla 
 </Frame>
 
 ### 2 · Segui i passi per il tuo dispositivo
+
+<Note>
+  Con **Cambia dispositivo** il QR di configurazione e la password sono nascosti: premi **Genera QR Code** (cellulare) o **Genera nuova password** (computer, telefono da scrivania, browser). La password dell'interno cambia e il dispositivo collegato adesso si scollega.
+</Note>
 
 <Tabs>
   <Tab title="iPhone">
@@ -160,7 +164,7 @@ Questa guida ti porta da un interno «Non collegato» a un telefono che squilla 
         Sulla scheda dell'interno accendi **Telefono nel browser (WebRTC)**. Compare «Telefono nel browser acceso.».
       </Step>
       <Step title="Apri la procedura">
-        Premi **Associa dispositivo VoIP** e scegli **WebRTC**: trovi i parametri per il collegamento dal browser (Server WSS, Server SIP, Username, Password).
+        Premi **Associa dispositivo** e scegli **WebRTC**: trovi i parametri per il collegamento dal browser (Server WSS, Server SIP, Username, Password).
       </Step>
     </Steps>
 
@@ -190,7 +194,7 @@ Nella finestra **Associa dispositivo VoIP** la scheda **Impostazioni SIP interno
 | **Interno (numero breve)** | Il numero breve, per esempio 201 | È il numero che compongono i colleghi. Non è il nome utente. |
 | **Utente SIP · interno assoluto** | Il codice dell'interno mostrato nella scheda | È il nome utente da mettere nel telefono. |
 | **ID di autenticazione** | Lo stesso valore dell'utente SIP | Alcuni telefoni lo chiamano «Auth ID» o «Authentication user». |
-| **Password** | La password dell'interno | Nascosta finché non premi **Mostra**. |
+| **Password** | La password dell'interno | Nascosta finché non premi **Mostra**. Se l'interno è già collegato, prima premi **Genera nuova password**. |
 | **Server SIP · dominio** | `sip.mycentralino.com` |  |
 | **Porta** | `5060` |  |
 | **Trasporto** | `UDP` |  |

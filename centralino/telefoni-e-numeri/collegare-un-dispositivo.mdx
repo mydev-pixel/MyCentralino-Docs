@@ -38,7 +38,7 @@ La finestra **Associa dispositivo VoIP** ti guida a collegare un dispositivo a u
 
 Il bottone c'è in due punti:
 
-- **sulla scheda di un interno**: la procedura parte subito per quell'interno;
+- **sulla scheda di un interno**: si chiama **Associa dispositivo**, oppure **Cambia dispositivo** se l'interno è già collegato. La procedura parte subito per quell'interno;
 - **in alto, il bottone verde**: si apre la finestra «A quale interno vuoi associare un dispositivo?» con l'elenco degli interni (numero, nome e stato). Scegli l'interno e parte la procedura. **Annulla** chiude.
 
 **Chi la vede:** chi vede la pagina **Interni**: il titolare, sempre, e i collaboratori con accesso a **Telefoni e numeri**.
@@ -49,7 +49,7 @@ Il bottone c'è in due punti:
 
 ## Cosa trovi nella finestra
 
-In testata «Associa dispositivo VoIP» e, sotto, «Interno 201 · SIP 22473»: il numero breve e l'interno assoluto dell'interno scelto.
+In testata «Associa dispositivo VoIP» (oppure «Cambia dispositivo») e, sotto, «Interno 201 · SIP 22473»: il numero breve e l'interno assoluto dell'interno scelto.
 
 Due schede:
 
@@ -73,6 +73,19 @@ In basso: **Indietro**, **Chiudi** e **Avanti**. **Avanti** si attiva solo dopo 
     alt="Associa dispositivo VoIP: per prima cosa si sceglie l'interno"
   />
 </Frame>
+
+### Se l'interno è già collegato: «Cambia dispositivo»
+
+Un interno funziona con **un solo dispositivo alla volta**. Se ne ha già uno collegato, i passi sono gli stessi ma il QR di configurazione e la password sono nascosti finché non ne generi di nuovi:
+
+- **Cellulare**: il QR del riquadro **2** è oscurato. Premi **Genera QR Code** e inquadra il codice che compare.
+- **Computer**, **VoIP**, **WebRTC** e scheda **Impostazioni SIP interno**: premi **Genera nuova password**. Compare «Nuova password pronta: usala sul nuovo dispositivo.» e da quel momento puoi vederla e copiarla.
+
+<Warning>
+  Generare il codice o la password cambia la password dell'interno: il dispositivo collegato adesso si scollega e con i vecchi dati non può più ricollegarsi. Se apri la procedura solo per guardare e non generi niente, non cambia nulla.
+</Warning>
+
+Se il vecchio dispositivo è spento, l'interno risulta **Non collegato** e la procedura usa la password di sempre. Per impedirgli di ricollegarsi quando si riaccende, prima premi **Rigenera** in **Interni** → **Modifica**.
 
 ### Passo 1 · «Quale dispositivo vuoi configurare?»
 
@@ -241,7 +254,7 @@ Le tessere attive dipendono dall'interno:
         In **Interni**, sulla scheda dell'interno, accendi **Telefono nel browser (WebRTC)**. Compare «Telefono nel browser acceso.».
       </Step>
       <Step title="Apri la procedura">
-        Premi **Associa dispositivo VoIP**: è attiva solo la tessera **WebRTC**. Premi **Avanti**.
+        Premi **Associa dispositivo**: è attiva solo la tessera **WebRTC**. Premi **Avanti**.
       </Step>
       <Step title="Copia i parametri">
         Il passo «Configurazione WebRTC» («Parametri per chiamare dal browser via WebSocket sicuro.») mostra **Server WSS**, **Server SIP**, **Username** e **Password**, ognuno con il tasto per copiarlo. Il pannello ti dà solo i parametri: inseriscili nell'applicazione web che usi per telefonare dal browser. Se non sai quale usare, apri una richiesta di assistenza.
@@ -263,7 +276,7 @@ Nei passi **Computer Windows** e **VoIP** il riquadro dei parametri mostra quant
 | **Server SIP** | `sip.mycentralino.com` |  |
 | **Porta** | `5060` |  |
 | **Username** | L'interno assoluto, per esempio 22473 | **Non** il numero breve. |
-| **Password** | La password dell'interno | Nascosta: premi l'icona dell'occhio per vederla, o il tasto per copiarla. |
+| **Password** | La password dell'interno | Nascosta: premi l'icona dell'occhio per vederla, o il tasto per copiarla. Se l'interno è già collegato, prima premi **Genera nuova password**. |
 | **STUN Server** | `stun.mycentralino.com:3478` | Solo nel passo **VoIP** (telefoni da scrivania e cordless). |
 | **Trasporto** | `UDP` |  |
 
@@ -276,7 +289,7 @@ Nei passi **Computer Windows** e **VoIP** il riquadro dei parametri mostra quant
 | **Interno (numero breve)** | Il numero che compongono i colleghi, per esempio 201. |
 | **Utente SIP · interno assoluto** | Il nome utente da mettere nel dispositivo. |
 | **ID di autenticazione** | Lo stesso valore dell'utente SIP. Alcuni telefoni lo chiamano «Auth ID» o «Authentication user». |
-| **Password** | La password dell'interno, con **Mostra** / **Nascondi** e il tasto per copiarla. |
+| **Password** | La password dell'interno, con **Mostra** / **Nascondi** e il tasto per copiarla. Se l'interno è già collegato, prima premi **Genera nuova password**. |
 | **Server SIP · dominio** | `sip.mycentralino.com` |
 | **Porta** | `5060` |
 | **Trasporto** | `UDP` |
@@ -291,6 +304,7 @@ Ogni icona di copia diventa per un attimo una spunta: il valore è negli appunti
 
 ## Da sapere
 
+- **Un interno, un dispositivo.** Se configuri due dispositivi con lo stesso interno, le chiamate arrivano a uno solo dei due, ora l'uno ora l'altro. Per due telefoni servono due interni.
 - **Lo username è l'interno assoluto**, non il numero breve. È l'errore più frequente.
 - **Se cambi la password dell'interno** con **Rigenera** (in **Interni** → **Modifica**), tutti i dispositivi di quell'interno vanno configurati di nuovo. Vedi [Interni](/centralino/telefoni-e-numeri/interni).
 - **Collegare non basta per ricevere le chiamate dei tuoi numeri**: l'interno deve essere nelle regole del numero. Vedi [Far squillare più telefoni](/centralino/come-fare/far-squillare-piu-telefoni).
@@ -325,6 +339,10 @@ Ogni icona di copia diventa per un attimo una spunta: il valore è negli appunti
 
   <Accordion title="Ho cambiato cellulare: come configuro di nuovo l'app?">
     Installa l'app sul cellulare nuovo (MyPhone su iPhone, Cloud Softphone su Android) e ripeti la procedura: **Cellulare** → sistema → QR. Se il vecchio cellulare non è più tuo, cambia anche la password con **Rigenera** (in **Interni** → **Modifica**) e riconfigura con la password nuova ogni dispositivo dell'interno.
+  </Accordion>
+
+  <Accordion title="Perché il QR è oscurato?">
+    L'interno ha già un dispositivo collegato. Premi **Genera QR Code** per avere un codice nuovo: il dispositivo di adesso si scollega e lo sostituisce quello che configuri. Se vuoi usarli tutti e due, collega il secondo a un altro interno.
   </Accordion>
 
   <Accordion title="Le tessere Cellulare, Computer e VoIP sono grigie.">

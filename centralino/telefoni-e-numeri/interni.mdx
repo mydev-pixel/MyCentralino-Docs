@@ -71,7 +71,8 @@ Una scheda per interno (una colonna sul telefono, due o tre sugli schermi più l
 | Nome | La descrizione dell'interno (per esempio «Mario Rossi · Vendite»). Per un secondo telefono: «Secondo telefono di …». |
 | **Interno assoluto** | Il codice univoco dell'interno, per esempio 22473. È il nome utente da mettere nel telefono quando lo configuri a mano. |
 | **Telefono nel browser (WebRTC)** · Acceso / Spento | L'interruttore del telefono nel browser. C'è solo se il tuo piano lo comprende. |
-| **Associa dispositivo VoIP** | Apre la procedura guidata per collegare un dispositivo a questo interno. |
+| **Associa dispositivo** | Se l'interno è **Non collegato**: apre la procedura guidata per collegare un dispositivo. |
+| **Cambia dispositivo** | Al posto di **Associa dispositivo**, se l'interno ha già un dispositivo collegato: apre la stessa procedura per sostituirlo con un altro. |
 | **Modifica** | Apre la pagina di modifica dell'interno. |
 
 Lo stato si aggiorna da solo ogni 10 secondi, finché la pagina è aperta.
@@ -114,7 +115,7 @@ Se non hai ancora interni compare «Nessun interno» con «Gli interni li aggiun
 
 <Steps>
   <Step title="Apri la procedura guidata">
-    Sulla scheda dell'interno premi **Associa dispositivo VoIP** (oppure il bottone verde in alto e poi scegli l'interno).
+    Sulla scheda dell'interno premi **Associa dispositivo** (oppure il bottone verde **Associa dispositivo VoIP** in alto e poi scegli l'interno). Se al suo posto c'è **Cambia dispositivo**, l'interno ne ha già uno collegato: vedi qui sotto.
   </Step>
   <Step title="Scegli il dispositivo">
     **Cellulare**, **Computer**, **VoIP** (cordless o telefono da scrivania) oppure **WebRTC** (browser), poi **Avanti** e segui i passi.
@@ -122,6 +123,26 @@ Se non hai ancora interni compare «Nessun interno» con «Gli interni li aggiun
 </Steps>
 
 La procedura, passo per passo per ogni dispositivo, è in [Collegare un dispositivo](/centralino/telefoni-e-numeri/collegare-un-dispositivo).
+
+### Come cambio il dispositivo di un interno
+
+Un interno funziona con **un solo dispositivo alla volta**. Se è già collegato, sulla scheda trovi **Cambia dispositivo**: il dispositivo nuovo prende il posto di quello di adesso.
+
+<Steps>
+  <Step title="Premi Cambia dispositivo">
+    Sulla scheda dell'interno premi **Cambia dispositivo**, scegli il tipo di dispositivo e vai avanti con i passi.
+  </Step>
+  <Step title="Genera il codice o la password">
+    Per il cellulare premi **Genera QR Code** sopra il codice oscurato. Per il computer, il telefono da scrivania o il browser premi **Genera nuova password**.
+  </Step>
+  <Step title="Configura il dispositivo nuovo">
+    Usa il codice o la password appena generati.
+  </Step>
+</Steps>
+
+<Warning>
+  Generare il codice o la password cambia la password dell'interno: il dispositivo collegato adesso si scollega e con i vecchi dati non può più ricollegarsi.
+</Warning>
 
 ### Come cambio il nome di un interno
 
@@ -194,7 +215,7 @@ Solo se il tuo piano comprende il **Telefono nel browser (WebRTC)**.
     Sulla scheda dell'interno accendi **Telefono nel browser (WebRTC)**. Compare «Telefono nel browser acceso.».
   </Step>
   <Step title="Prendi i parametri">
-    Premi **Associa dispositivo VoIP**: la procedura propone solo **WebRTC** e mostra i parametri per il collegamento dal browser.
+    Premi **Associa dispositivo**: la procedura propone solo **WebRTC** e mostra i parametri per il collegamento dal browser.
   </Step>
 </Steps>
 
@@ -234,17 +255,18 @@ Per alcuni centralini compaiono anche campi in più, legati a integrazioni parti
 ## Da sapere
 
 - **Numero breve e interno assoluto non si cambiano** dal pannello.
-- **Il secondo telefono di un interno** (una scheda «Secondo telefono dell'interno») è un altro apparecchio con un suo accesso, che squilla insieme all'interno a cui è legato. Nell'elenco compare, ma non si conta tra gli interni. Si collega con il suo **Associa dispositivo VoIP**, sulla sua scheda. Non si crea dal pannello.
+- **Il secondo telefono di un interno** (una scheda «Secondo telefono dell'interno») è un altro apparecchio con un suo accesso, che squilla insieme all'interno a cui è legato. Nell'elenco compare, ma non si conta tra gli interni. Si collega con il suo **Associa dispositivo**, sulla sua scheda. Non si crea dal pannello.
 - **Segreteria, inoltro al cellulare e destinazione delle chiamate** non si impostano qui: vedi [Segreterie](/centralino/strumenti/segreterie), [Inoltro chiamate](/centralino/instradamento/inoltro-chiamate) e le [Regole delle chiamate](/centralino/regole/panoramica).
 - **Un interno collegato non squilla da solo** quando chiamano il tuo numero: deve essere nelle regole di quel numero. Vedi [Far squillare più telefoni](/centralino/come-fare/far-squillare-piu-telefoni).
-- **Dopo «Rigenera»** la password nuova resta visibile con **Mostra**, sia in questa pagina sia nella procedura guidata.
+- **Un interno, un dispositivo.** Se configuri due dispositivi con lo stesso interno, le chiamate arrivano a uno solo dei due, ora l'uno ora l'altro. Per far squillare due telefoni servono due interni: vedi [Far squillare più telefoni](/centralino/come-fare/far-squillare-piu-telefoni).
+- **La password di un interno** si rivede con **Mostra** in **Modifica**. Nella procedura guidata si vede solo se l'interno è **Non collegato** o dopo averne generata una nuova.
 - Monitoraggio → **Stato interni** mostra in più l'indirizzo di rete e il modello del dispositivo collegato. Vedi [Stato interni](/centralino/telefoni-e-numeri/stato-interni).
 
 ## Domande frequenti
 
 <AccordionGroup>
   <Accordion title="Il telefono risulta «Non collegato»: cosa controllo?">
-    Il dispositivo non è collegato al centralino. Controlla che sia acceso e connesso a internet (per l'app: che sia aperta o attiva in sottofondo). Poi apri **Associa dispositivo VoIP** → scheda **Impostazioni SIP interno** e verifica che server, utente e password nel dispositivo siano esattamente quelli mostrati. Se hai premuto **Rigenera** da poco, il dispositivo va configurato con la password nuova. Lo stato si aggiorna da solo entro 10 secondi.
+    Il dispositivo non è collegato al centralino. Controlla che sia acceso e connesso a internet (per l'app: che sia aperta o attiva in sottofondo). Poi apri **Associa dispositivo** → scheda **Impostazioni SIP interno** e verifica che server, utente e password nel dispositivo siano esattamente quelli mostrati. Se hai premuto **Rigenera** da poco, il dispositivo va configurato con la password nuova. Lo stato si aggiorna da solo entro 10 secondi.
   </Accordion>
 
   <Accordion title="Come aggiungo un interno?">

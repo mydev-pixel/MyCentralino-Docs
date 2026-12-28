@@ -137,9 +137,9 @@ Il messaggio ha lo stesso formato dentro i [webhook](/mycentralino-api/whatsapp-
 | `id` | string \| null | L'ID WhatsApp del messaggio (`wamid.…`). È il `message_id` dell'[invio](/mycentralino-api/whatsapp-messages-send) e l'`id` degli stati di consegna. `null` se WhatsApp non ha assegnato un ID al messaggio |
 | `direction` | string | `in` (dal cliente) oppure `out` (verso il cliente) |
 | `type` | string | Il tipo di messaggio. I più comuni: `text`, `template`, `image`, `video`, `audio`, `document`, `sticker`, `media` (un allegato di cui non c'è il file), `location`, `contacts`, `interactive` (risposta a un bottone o a un elenco). Possono comparire anche `order`, `unsupported` (un tipo che WhatsApp non inoltra) e `unknown`: trattali come messaggi da guardare nel pannello |
-| `text` | string \| null | Il testo del messaggio. Per un template è il testo con le variabili già riempite. Per allegati e altri tipi è una descrizione tra parentesi quadre, seguita dalla didascalia o dal nome del file se ci sono: `[immagine] La ricetta del medico`, `[audio]`, `[documento] referto.pdf`, `[posizione]`, `[contatto]`. Per la risposta a un bottone è il testo del bottone. `null` se non c'è testo |
+| `text` | string \| null | Il testo del messaggio. Per un template è il testo con le variabili già riempite. Per allegati e altri tipi è una descrizione tra parentesi quadre, seguita dalla didascalia o dal nome del file se ci sono: `[immagine] La ricetta del medico`, `[audio]`, `[documento] referto.pdf`, `[posizione]`, `[contatto]`. Se un documento ha anche un testo, il testo viene dopo il nome del file, su una riga nuova: `[documento] referto.pdf\nEcco il referto di oggi`. Per la risposta a un bottone è il testo del bottone. `null` se non c'è testo o se il messaggio è stato eliminato |
 | `template` | string \| null | Il nome del template, solo per i messaggi di tipo `template` |
-| `media` | object \| null | Per immagini, video, audio, documenti, sticker e `media`: `type`, `mime` (il tipo dichiarato da chi l'ha mandato, es. `image/jpeg`; per i vocali `audio/ogg; codecs=opus`), `filename` (il nome del file, per i documenti) e `download_url`, l'indirizzo da cui [scaricare il file](/mycentralino-api/whatsapp-messages-media) con la stessa chiave. `download_url` è `null` per il tipo `media`, di cui WhatsApp non ha passato il file |
+| `media` | object \| null | Per immagini, video, audio, documenti, sticker e `media`: `type`, `mime` (il tipo dichiarato da chi l'ha mandato, es. `image/jpeg`; per i vocali `audio/ogg; codecs=opus`), `filename` (il nome del file, per i documenti) e `download_url`, l'indirizzo da cui [scaricare il file](/mycentralino-api/whatsapp-messages-media) con la stessa chiave. `download_url` è `null` per il tipo `media`, di cui WhatsApp non ha passato il file. `media` è `null` se il messaggio è stato eliminato |
 | `author` | string | Chi l'ha scritto (vedi sotto) |
 | `status` | string | `received` per i messaggi del cliente. Per quelli inviati: `sent` (partito), `delivered` (consegnato sul telefono), `read` (letto), `failed` (non consegnato) |
 | `error` | object \| null | Solo per gli invii non riusciti: `code` (il codice di Meta) e `title` (la spiegazione in italiano) |
@@ -172,6 +172,15 @@ Il messaggio ha lo stesso formato dentro i [webhook](/mycentralino-api/whatsapp-
 - Se `pagination.has_more` è `true`, ci sono messaggi più vecchi. Per leggerli ripeti la chiamata con `before` uguale a `pagination.next_before`.
 - `next_before` è un cursore opaco: usalo così com'è, senza calcolarlo.
 - I messaggi tecnici (modifiche, revoche, avvisi di sistema) non compaiono.
+
+## Messaggi modificati o eliminati
+
+Chi scrive su WhatsApp può correggere o eliminare un messaggio già mandato. Nello storico cambia il messaggio originale, che mantiene lo stesso `id`:
+
+- **Modificato:** `text` contiene il testo corretto.
+- **Eliminato:** il messaggio resta nell'elenco, con `text` e `media` uguali a `null`.
+
+Vale per le modifiche e le eliminazioni dal 28 dicembre 2026 in poi. Non parte un nuovo [webhook](/mycentralino-api/whatsapp-webhooks): per avere la versione aggiornata rileggi lo storico.
 
 ## Errori
 
